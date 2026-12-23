@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="description" content="Maison Lumière | Bespoke hair, grooming and beauty lounge. Discover our signature treatments and book your appointment.">
+
+  <title>Maison Lumière | Hair & Beauty Lounge</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            linen: '#F2EFE9',
+            obsidian: '#11100F',
+            espresso: '#1A1816',
+            taupe: '#7A736A',
+            gold: '#C9A227',
+            whatsapp: '#25D366'
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --canvas: #FAF8F5;
+      --linen: #F2EFE9;
+      --dark: #11100F;
+      --text: #1A1816;
+      --muted: #7A736A;
+      --gold: #C9A227;
+      --line: rgba(26,24,22,.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--canvas);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked { overflow: hidden; }
+
+    button, input, select, textarea { font: inherit; }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    button { cursor: pointer; }
+
+    a { color: inherit; text-decoration: none; }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .serif { font-family: 'Playfair Display', serif; }
+
+    .announcement {
+      background: var(--dark);
+      color: #F6F1E9;
+      min-height: 32px;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250,248,245,.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .25s;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      height: 1px;
+      background: var(--gold);
+      width: 0;
+      left: 0;
+      bottom: -7px;
+      transition: width .25s;
+    }
+
+    .nav-link:hover::after { width: 100%; }
+
+    .hero {
+      position: relative;
+      min-height: 650px;
+      background: #EAE4DA;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 43%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,rgba(17,16,15,.70) 0%,rgba(17,16,15,.35) 48%,rgba(17,16,15,.04) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: white;
+    }
+
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .gold-line {
+      display: inline-block;
+      width: 35px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: var(--dark);
+      color: white;
+      padding: 16px 24px;
+      min-height: 48px;
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: background .3s, transform .3s;
+    }
+
+    .primary-btn:hover {
+      background: #39342B;
+      transform: translateY(-2px);
+    }
+
+    .light-btn {
+      background: var(--canvas);
+      color: var(--dark);
+    }
+
+    .light-btn:hover {
+      background: #E9E1D3;
+      color: var(--dark);
+    }
+
+    .outline-btn {
+      border: 1px solid var(--line);
+      padding: 12px 17px;
+      min-height: 44px;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: all .25s;
+    }
+
+    .outline-btn:hover {
+      border-color: var(--gold);
+      background: var(--linen);
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .service-card {
+      border: 1px solid var(--line);
+      background: #FFFEFC;
+      transition: border-color .3s;
+      overflow: hidden;
+    }
+
+    .service-card:hover { border-color: rgba(201,162,39,.65); }
+
+    .service-image-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--linen);
+      aspect-ratio: 4 / 4.4;
+    }
+
+    .service-image-wrap img,
+    .gallery-item img {
+      transition: transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .service-card:hover .service-image-wrap img,
+    .gallery-item:hover img {
+      transform: scale(1.035);
+    }
+
+    .duration-pill {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      background: rgba(250,248,245,.94);
+      padding: 7px 10px;
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      background: var(--dark);
+      color: white;
+      padding: 7px 10px;
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .category-pill {
+      border: 1px solid var(--line);
+      padding: 11px 17px;
+      min-height: 42px;
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all .25s;
+    }
+
+    .category-pill.active,
+    .category-pill:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: white;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--linen);
+      aspect-ratio: 3 / 3.7;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 45px 15px 17px;
+      color: white;
+      background: linear-gradient(transparent,rgba(17,16,15,.72));
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,16,15,.53);
+      z-index: 70;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s, visibility .35s;
+      backdrop-filter: blur(3px);
+    }
+
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(480px,100%);
+      background: var(--canvas);
+      z-index: 80;
+      transform: translateX(105%);
+      transition: transform .4s cubic-bezier(.2,.7,.2,1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-scroll {
+      overflow-y: auto;
+      flex: 1;
+      scrollbar-width: thin;
+    }
+
+    .detail-drawer { width: min(520px,100%); }
+
+    .modal {
+      position: fixed;
+      z-index: 90;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .modal.open { opacity: 1; visibility: visible; }
+
+    .modal-content {
+      background: var(--canvas);
+      width: min(500px,100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px;
+      transform: translateY(15px);
+      transition: transform .3s;
+    }
+
+    .modal.open .modal-content { transform: translateY(0); }
+
+    .form-field {
+      width: 100%;
+      min-height: 46px;
+      background: transparent;
+      border: 1px solid var(--line);
+      padding: 12px 13px;
+      outline: none;
+      font-size: 12px;
+      transition: border-color .2s;
+      border-radius: 0;
+    }
+
+    .form-field:focus { border-color: var(--gold); }
+
+    .form-field::placeholder { color: #A49C92; }
+
+    .field-label {
+      display: block;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .booking-tray {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(17,16,15,.97);
+      color: white;
+      padding: 13px 20px;
+      transform: translateY(110%);
+      transition: transform .35s;
+      backdrop-filter: blur(15px);
+    }
+
+    .booking-tray.visible { transform: translateY(0); }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #D5D0C8;
+      font-size: 11px;
+      padding: 9px 0;
+      transition: color .2s;
+    }
+
+    .social-link:hover { color: var(--gold); }
+
+    .footer-link {
+      display: block;
+      color: #B8B2A9;
+      font-size: 11px;
+      padding: 6px 0;
+      transition: color .2s;
+    }
+
+    .footer-link:hover { color: white; }
+
+    .toast {
+      position: fixed;
+      z-index: 120;
+      bottom: 95px;
+      left: 50%;
+      transform: translate(-50%,20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--dark);
+      color: white;
+      padding: 13px 20px;
+      font-size: 11px;
+      transition: .3s;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
+
+    .search-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 5%;
+    }
+
+    .search-panel.open { display: block; }
+
+    .empty-state {
+      border: 1px solid var(--line);
+      padding: 55px 20px;
+      text-align: center;
+    }
+
+    .faq-row { border-bottom: 1px solid var(--line); }
+
+    .faq-answer {
+      display: none;
+      padding: 0 0 18px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .faq-row.open .faq-answer { display: block; }
+
+    .faq-row.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-chevron { transition: transform .2s; }
+
+    @media(max-width:768px) {
+      .hero { min-height: 620px; }
+      .hero-overlay {
+        background: linear-gradient(90deg,rgba(17,16,15,.68),rgba(17,16,15,.30));
+      }
+      .gallery-caption { opacity: 1; }
+      .booking-tray { padding-bottom: max(13px,env(safe-area-inset-bottom)); }
+      .announcement { font-size: 8px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement flex items-center justify-center text-center px-3 py-2">
+    Walk-Ins Welcome &nbsp; ✦ &nbsp; Instant WhatsApp Booking &nbsp; ✦ &nbsp; Open Daily 10 AM – 9 PM
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 h-[76px] flex items-center justify-between">
+
+      <a href="#" class="flex flex-col leading-none">
+        <span class="serif text-xl md:text-2xl tracking-tight" id="brandName">Maison Lumière</span>
+        <span class="text-[8px] tracking-[.24em] text-taupe mt-2 uppercase">Hair & Beauty Lounge</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#lookbook" class="nav-link">Lookbook</a>
+        <a href="#visit" class="nav-link">Visit Us</a>
+      </nav>
+
+      <div class="flex items-center gap-3 md:gap-5">
+
+        <button id="searchToggle" aria-label="Search services" class="min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-gold">
+          <i data-lucide="search" class="w-[18px]"></i>
+        </button>
+
+        <button onclick="openBooking()" aria-label="Open booking bag" class="relative min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-gold">
+          <i data-lucide="shopping-bag" class="w-[19px]"></i>
+          <span id="bagCount" class="absolute top-1 right-0 bg-gold text-white text-[9px] rounded-full w-[17px] h-[17px] flex items-center justify-center">0</span>
+        </button>
+
+        <a id="headerInstagram" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hidden sm:flex min-w-[35px] min-h-[44px] items-center justify-center hover:text-gold">
+          <i data-lucide="instagram" class="w-[18px]"></i>
+        </a>
+
+        <button id="mobileMenuToggle" aria-label="Open menu" class="md:hidden min-w-[40px] min-h-[44px] flex items-center justify-center">
+          <i data-lucide="menu" class="w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div id="searchPanel" class="search-panel">
+      <div class="max-w-7xl mx-auto flex items-center gap-4">
+        <i data-lucide="search" class="w-5 text-taupe"></i>
+        <input id="headerSearch" class="bg-transparent outline-none flex-1 text-sm py-2" placeholder="Search treatments, services..." type="search">
+        <button id="closeSearch" aria-label="Close search"><i data-lucide="x" class="w-5"></i></button>
+      </div>
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-black/10 px-6 py-5 bg-alabaster">
+      <div class="flex flex-col gap-5 text-[10px] uppercase tracking-[.15em]">
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#lookbook" class="mobile-link">Lookbook</a>
+        <a href="#visit" class="mobile-link">Visit Us</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero flex items-center">
+
+    <img
+      class="hero-image"
+      src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=90"
+      alt="Elegant luxury salon interior"
+      onerror="imageFallback(this)"
+    >
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content max-w-7xl mx-auto w-full px-6 md:px-12 py-24">
+
+      <div class="eyebrow mb-8 text-white/80">
+        <span class="gold-line"></span>
+        Bespoke Hair, Skin & Grooming · 2026
+      </div>
+
+      <h1 class="serif text-[49px] sm:text-6xl md:text-[82px] leading-[1.12] max-w-[720px]">
+        Refine your<br>
+        <i class="font-normal text-[#E8D8B6]">signature look.</i>
+      </h1>
+
+      <p class="text-white/80 text-xs md:text-sm leading-7 mt-7 max-w-[400px]">
+        Precision cuts, botanical rituals and considered grooming. A quieter kind of luxury, crafted entirely around you.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-6 mt-10">
+        <a href="#services" class="primary-btn light-btn">
+          Explore Services <i data-lucide="arrow-up-right" class="w-4"></i>
+        </a>
+
+        <a id="heroWhatsapp" href="#" target="_blank" rel="noopener" class="text-white text-[10px] tracking-[.15em] uppercase border-b border-white/50 pb-2 hover:border-gold">
+          Book on WhatsApp ↗
+        </a>
+      </div>
+
+      <div class="mt-20 flex items-center gap-4 text-white/65 text-[9px] uppercase tracking-[.18em]">
+        <span class="w-10 h-px bg-gold"></span>
+        An experience in understated elegance
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 right-8 hidden md:block text-white/60 text-[9px] tracking-[.2em] uppercase">
+      Beauty, thoughtfully considered.
+    </div>
+  </section>
+
+
+  <!-- INTRODUCTION -->
+  <section class="py-24 md:py-32 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+
+      <p class="section-label mb-7">The Maison Philosophy</p>
+
+      <h2 class="serif text-3xl md:text-5xl leading-[1.35] max-w-4xl mx-auto">
+        Beauty isn't about becoming someone else.
+        <i class="text-[#A28B59]">It's about becoming more yourself.</i>
+      </h2>
+
+      <p class="text-taupe text-xs leading-7 max-w-xl mx-auto mt-7">
+        Every detail matters. From the first consultation to the final finishing touch, we create considered experiences that celebrate your individuality.
+      </p>
+
+      <div class="w-12 h-px bg-gold mx-auto mt-10"></div>
+    </div>
+  </section>
+
+
+  <!-- SERVICES -->
+  <section id="services" class="py-20 md:py-28 bg-linen">
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+
+        <div>
+          <p class="section-label mb-5">The Treatment Menu</p>
+          <h2 class="serif text-4xl md:text-5xl">Considered <i>care.</i></h2>
+          <p class="text-taupe text-xs mt-4 leading-6">Discover your next signature experience.</p>
+        </div>
+
+        <div class="text-[9px] uppercase tracking-[.15em] text-taupe">
+          <span id="serviceCount">12</span> Curated Treatments
+        </div>
+      </div>
+
+      <!-- CATEGORY FILTER -->
+      <div id="categoryFilters" class="flex gap-2 overflow-x-auto pb-4 mb-7" style="scrollbar-width:none">
+        <button class="category-pill active" data-category="All">All Treatments</button>
+        <button class="category-pill" data-category="Haircut & Styling">Haircut & Styling</button>
+        <button class="category-pill" data-category="Beard & Grooming">Beard & Grooming</button>
+        <button class="category-pill" data-category="Hair Color & Spa">Hair Color & Spa</button>
+        <button class="category-pill" data-category="Facials & Skin">Facials & Skin</button>
+        <button class="category-pill" data-category="Bridal & Party">Bridal & Party</button>
+      </div>
+
+      <!-- SEARCH + SORT -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-between mb-9">
+
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 text-taupe"></i>
+          <input id="serviceSearch" type="search" placeholder="Find your treatment..." class="form-field pl-10 bg-[#FAF8F5]">
+        </div>
+
+        <select id="sortServices" class="form-field sm:w-52 bg-[#FAF8F5]">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <!-- SERVICE GRID -->
+      <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <div id="noServices" class="empty-state hidden mt-6">
+        <i data-lucide="search-x" class="w-8 h-8 mx-auto text-taupe mb-4"></i>
+        <h3 class="serif text-2xl">Nothing found.</h3>
+        <p class="text-taupe text-xs mt-3">Try another treatment or category.</p>
+        <button onclick="resetFilters()" class="outline-btn mt-6">Clear Filters</button>
+      </div>
+
+      <div class="mt-12 border-t border-black/10 pt-7 flex flex-col sm:flex-row justify-between gap-3">
+        <p class="text-[10px] text-taupe leading-6">All prices are indicative. Final pricing may vary after consultation.</p>
+        <p class="text-[10px] text-taupe leading-6">Personalised consultations available for every treatment.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- LOOKBOOK -->
+  <section id="lookbook" class="py-24 md:py-32 px-5 md:px-8">
+
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-14">
+        <p class="section-label mb-5">The Art of Transformation</p>
+        <h2 class="serif text-4xl md:text-5xl">The <i>Lookbook.</i></h2>
+        <p class="text-taupe text-xs mt-5 leading-6">A collection of details, textures and signature finishes.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=650&q=85" alt="Contemporary salon styling" loading="lazy" onerror="imageFallback(this)">
+          <div class="gallery-caption">
+            <p class="serif text-xl">The Modern Cut</p>
+            <p class="text-[8px] uppercase tracking-widest mt-1">Hair Styling</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=650&q=85" alt="Refined men's grooming" loading="lazy" onerror="imageFallback(this)">
+          <div class="gallery-caption">
+            <p class="serif text-xl">Sharp & Refined</p>
+            <p class="text-[8px] uppercase tracking-widest mt-1">Grooming</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=650&q=85" alt="Beautiful hair styling" loading="lazy" onerror="imageFallback(this)">
+          <div class="gallery-caption">
+            <p class="serif text-xl">Soft Dimensions</p>
+            <p class="text-[8px] uppercase tracking-widest mt-1">Hair Colour</p>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=650&q=85" alt="Beauty and makeup look" loading="lazy" onerror="imageFallback(this)">
+          <div class="gallery-caption">
+            <p class="serif text-xl">The Bridal Edit</p>
+            <p class="text-[8px] uppercase tracking-widest mt-1">Beauty</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-12">
+        <a id="galleryInstagram" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-[9px] uppercase tracking-[.16em] border-b border-gold pb-2">
+          <i data-lucide="instagram" class="w-4"></i>
+          Follow Our Work
+          <i data-lucide="arrow-up-right" class="w-3"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCE BANNER -->
+  <section class="bg-[#E9E3D9]">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2">
+
+      <div class="min-h-[400px] md:min-h-[520px] overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1100&q=85" alt="Beautiful salon interior" loading="lazy" onerror="imageFallback(this)">
+      </div>
+
+      <div class="flex flex-col justify-center px-8 md:px-16 py-16 md:py-20">
+
+        <p class="section-label mb-7">Beyond the Ordinary</p>
+
+        <h2 class="serif text-4xl md:text-5xl leading-tight">
+          Your time.<br>
+          Your ritual.<br>
+          <i>Your moment.</i>
+        </h2>
+
+        <p class="text-taupe text-xs leading-7 mt-7 max-w-sm">
+          Step away from the everyday. Settle into an atmosphere where thoughtful service, refined techniques and personal attention come naturally.
+        </p>
+
+        <a href="#services" class="primary-btn mt-9 self-start">
+          Discover Treatments <i data-lucide="arrow-right" class="w-4"></i>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer id="visit" class="bg-obsidian text-white pt-20 md:pt-28">
+
+    <div class="max-w-7xl mx-auto px-6 md:px-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16">
+
+        <!-- BRAND -->
+        <div class="lg:col-span-1">
+
+          <h2 id="footerBrand" class="serif text-3xl">Maison Lumière</h2>
+
+          <p class="text-[8px] uppercase tracking-[.23em] text-[#9B9285] mt-3">
+            Hair & Beauty Lounge
+          </p>
+
+          <p class="text-[#AFA89E] text-xs leading-7 mt-7 max-w-[260px]">
+            An intimate space for personal expression, considered beauty and the art of feeling your best.
+          </p>
+
+          <div class="mt-8 border border-white/15 inline-flex px-4 py-3 gap-3 items-center">
+            <span class="text-gold text-sm tracking-widest">★★★★★</span>
+            <span class="text-[9px] text-[#C7C0B6]">Loved by local clients</span>
+          </div>
+
+        </div>
+
+        <!-- VISIT -->
+        <div>
+          <h3 class="text-[10px] uppercase tracking-[.2em] text-gold mb-7">Visit & Hours</h3>
+
+          <div class="flex gap-3 mb-6">
+            <i data-lucide="map-pin" class="w-4 text-gold shrink-0 mt-1"></i>
+            <p id="footerAddress" class="text-[#C5BEB4] text-xs leading-7"></p>
+          </div>
+
+          <div class="flex gap-3 mb-7">
+            <i data-lucide="clock" class="w-4 text-gold shrink-0 mt-1"></i>
+            <p id="footerHours" class="text-[#C5BEB4] text-xs leading-7"></p>
+          </div>
+
+          <a id="footerDirections" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-[9px] uppercase tracking-widest border-b border-gold pb-2 hover:text-gold">
+            Get Directions <i data-lucide="arrow-up-right" class="w-4"></i>
+          </a>
+        </div>
+
+        <!-- CONNECT -->
+        <div>
+          <h3 class="text-[10px] uppercase tracking-[.2em] text-gold mb-7">Connect With Us</h3>
+
+          <a id="footerInstagram" class="social-link" href="#" target="_blank" rel="noopener">
+            <i data-lucide="instagram" class="w-4"></i>
+            <span id="instagramHandle">@maisonlumiere</span>
+            <i data-lucide="arrow-up-right" class="w-3 ml-auto"></i>
+          </a>
+
+          <a id="footerFacebook" class="social-link" href="#" target="_blank" rel="noopener">
+            <i data-lucide="facebook" class="w-4"></i>
+            Facebook
+            <i data-lucide="arrow-up-right" class="w-3 ml-auto"></i>
+          </a>
+
+          <a id="footerMaps" class="social-link" href="#" target="_blank" rel="noopener">
+            <i data-lucide="map-pin" class="w-4"></i>
+            Google Maps
+            <i data-lucide="arrow-up-right" class="w-3 ml-auto"></i>
+          </a>
+
+          <a id="footerWhatsapp" class="social-link" href="#" target="_blank" rel="noopener">
+            <i data-lucide="message-circle" class="w-4"></i>
+            WhatsApp
+            <i data-lucide="arrow-up-right" class="w-3 ml-auto"></i>
+          </a>
+        </div>
+
+        <!-- INFORMATION -->
+        <div>
+          <h3 class="text-[10px] uppercase tracking-[.2em] text-gold mb-7">Information</h3>
+
+          <button onclick="openModal('faq')" class="footer-link text-left">Frequently Asked Questions</button>
+          <button onclick="openModal('policy')" class="footer-link text-left">Pricing & Policies</button>
+          <button onclick="openModal('aftercare')" class="footer-link text-left">Aftercare Tips</button>
+
+          <div class="mt-9">
+            <p class="text-[9px] tracking-widest uppercase text-[#8F877C] mb-4">Have a question?</p>
+            <a id="footerPhone" href="#" class="text-sm serif text-[#E6DED2] hover:text-gold"></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM BAR -->
+      <div class="border-t border-white/10 py-7 flex flex-col md:flex-row justify-between gap-4">
+
+        <p class="text-[8px] uppercase tracking-[.15em] text-[#918A80]">
+          © <span id="currentYear"></span> <span id="copyrightBrand">Maison Lumière</span>
+        </p>
+
+        <p class="text-[8px] uppercase tracking-[.18em] text-[#918A80]">
+          Crafted for your signature look.
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- SERVICE DETAIL OVERLAY -->
+  <div id="detailOverlay" class="overlay" onclick="closeDetail()"></div>
+
+  <aside id="detailDrawer" class="drawer detail-drawer" aria-label="Service details">
+
+    <div class="flex justify-between items-center px-6 py-5 border-b border-black/10">
+      <span class="text-[9px] uppercase tracking-[.18em] text-taupe">Treatment Details</span>
+      <button onclick="closeDetail()" class="min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Close details">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div id="detailContent" class="drawer-scroll"></div>
+
+  </aside>
+
+
+  <!-- BOOKING OVERLAY -->
+  <div id="bookingOverlay" class="overlay" onclick="closeBooking()"></div>
+
+  <aside id="bookingDrawer" class="drawer" aria-label="Your booking">
+
+    <div class="flex items-center justify-between px-6 py-5 border-b border-black/10">
+      <div>
+        <p class="section-label mb-1">Your Selection</p>
+        <h2 class="serif text-2xl">Booking Bag</h2>
+      </div>
+      <button onclick="closeBooking()" aria-label="Close booking" class="min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="drawer-scroll px-6 py-6">
+
+      <div id="bookingItems"></div>
+
+      <div id="bookingEmpty" class="empty-state">
+        <i data-lucide="shopping-bag" class="w-8 h-8 mx-auto text-taupe mb-4"></i>
+        <h3 class="serif text-2xl">A little room for something lovely.</h3>
+        <p class="text-xs text-taupe mt-3 leading-6">Your selected treatments will appear here.</p>
+        <button onclick="closeBooking();document.querySelector('#services').scrollIntoView()" class="outline-btn mt-6">
+          Explore Treatments
+        </button>
+      </div>
+
+      <div id="bookingSummary" class="hidden">
+
+        <div class="border-t border-black/10 mt-6 pt-5 space-y-4">
+
+          <div class="flex justify-between text-xs">
+            <span class="text-taupe">Total Treatments</span>
+            <span id="summaryCount">0</span>
+          </div>
+
+          <div class="flex justify-between text-xs">
+            <span class="text-taupe">Estimated Duration</span>
+            <span id="summaryDuration">0 min</span>
+          </div>
+
+          <div class="flex justify-between items-center pt-4 border-t border-black/10">
+            <span class="serif text-xl">Subtotal</span>
+            <span id="summaryPrice" class="serif text-2xl">₹0</span>
+          </div>
+
+        </div>
+
+        <!-- APPOINTMENT FORM -->
+        <div class="mt-9">
+
+          <p class="section-label mb-3">Almost There</p>
+          <h3 class="serif text-2xl mb-7">Your appointment.</h3>
+
+          <form id="appointmentForm" class="space-y-5">
+
+            <div>
+              <label class="field-label" for="customerName">Full Name *</label>
+              <input id="customerName" name="customerName" required maxlength="80" class="form-field" placeholder="Your full name">
+            </div>
+
+            <div>
+              <label class="field-label" for="customerPhone">Phone Number *</label>
+              <input id="customerPhone" name="customerPhone" required type="tel" inputmode="tel" maxlength="15" pattern="[0-9+\-\s]{8,15}" class="form-field" placeholder="+91 XXXXX XXXXX">
+            </div>
+
+            <div>
+              <label class="field-label" for="appointmentDate">Preferred Date *</label>
+              <input id="appointmentDate" name="appointmentDate" type="date" required class="form-field">
+            </div>
+
+            <div>
+              <label class="field-label" for="appointmentTime">Preferred Time Slot *</label>
+              <select id="appointmentTime" name="appointmentTime" required class="form-field">
+                <option value="">Choose a time slot</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="customerNotes">Notes / Stylist Preference</label>
+              <textarea id="customerNotes" name="customerNotes" rows="3" maxlength="500" class="form-field resize-none" placeholder="Anything you'd like us to know?"></textarea>
+            </div>
+
+            <p class="text-[10px] text-taupe leading-6">
+              Your appointment request will be sent to the salon through WhatsApp. The salon will confirm availability and final pricing.
+            </p>
+
+            <button type="submit" class="primary-btn w-full">
+              Confirm Appointment via WhatsApp
+              <i data-lucide="arrow-up-right" class="w-4"></i>
+            </button>
+
+            <button type="button" onclick="copyBookingSummary()" class="outline-btn w-full flex items-center justify-center gap-3">
+              <i data-lucide="copy" class="w-4"></i>
+              Copy Booking Summary
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- FLOATING BOOKING TRAY -->
+  <div id="bookingTray" class="booking-tray">
+
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+      <div class="min-w-0">
+        <p class="text-[9px] uppercase tracking-[.16em] text-white/60 mb-1">
+          Your Selection
+        </p>
+
+        <div class="flex items-baseline gap-3">
+          <span id="trayCount" class="text-xs">0 treatments</span>
+          <span class="text-white/30">·</span>
+          <span id="trayDuration" class="text-[10px] text-white/60">0 min</span>
+          <span class="text-white/30 hidden sm:inline">·</span>
+          <span id="trayPrice" class="serif text-xl hidden sm:inline">₹0</span>
+        </div>
+      </div>
+
+      <button onclick="openBooking()" class="bg-[#F2EFE9] text-obsidian px-5 md:px-7 min-h-[46px] text-[9px] uppercase tracking-[.13em] flex items-center gap-3 shrink-0 hover:bg-white">
+        View Booking <i data-lucide="arrow-right" class="w-4"></i>
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- INFORMATION MODAL -->
+  <div id="infoOverlay" class="overlay" onclick="closeModal()"></div>
+
+  <div id="infoModal" class="modal">
+
+    <div class="modal-content relative">
+
+      <button onclick="closeModal()" aria-label="Close modal" class="absolute top-4 right-4 min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <i data-lucide="x"></i>
+      </button>
+
+      <p class="section-label mb-5">Maison Lumière</p>
+
+      <h2 id="modalTitle" class="serif text-3xl mb-7">Information</h2>
+
+      <div id="modalBody" class="text-xs text-taupe leading-7"></div>
+
+    </div>
+  </div>
+
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- =====================================================
+       APPLICATION JAVASCRIPT
+       ===================================================== -->
+
+  <script>
+
+    /* =====================================================
+       1. SALON CONFIGURATION
+       EDIT THESE DETAILS TO PERSONALISE THE WEBSITE
+       ===================================================== */
+
+    const SALON_CONFIG = {
+
+      name: "Maison Lumière",
+
+      tagline: "Hair, Grooming & Beauty Lounge",
+
+      phone: "+919876543210",
+
+      whatsapp: "919876543210",
+
+      address: "Your Complete Salon Address, City, Gujarat, India",
+
+      hours: "Monday – Sunday\n10:00 AM – 9:00 PM",
+
+      instagram: "https://www.instagram.com/yourusername/",
+
+      instagramHandle: "@yourusername",
+
+      facebook: "https://www.facebook.com/yourpage/",
+
+      maps: "https://maps.google.com/?q=Your+Salon+Address",
+
+    };
+
+
+    /* =====================================================
+       2. SERVICE DATABASE
+       Prices are editable sample INR prices.
+       ===================================================== */
+
+    const SERVICES = [
+
+      {
+        id: "classic-cut",
+        title: "Classic Haircut",
+        category: "Haircut & Styling",
+        price: 399,
+        mrp: 499,
+        duration: 45,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1562004760-aceed7bb0fe3?auto=format&fit=crop&w=800&q=85",
+        description: "A precision haircut tailored to your features, lifestyle and personal style.",
+        included: ["Personal style consultation", "Professional shampoo", "Precision haircut", "Blow-dry finish"],
+        tips: "Arrive with your hair in its natural condition. Bring a reference photograph if you have a particular style in mind."
+      },
+
+      {
+        id: "hair-styling",
+        title: "Signature Blowout",
+        category: "Haircut & Styling",
+        price: 599,
+        duration: 45,
+        badge: "Signature",
+        image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85",
+        description: "Smooth, polished styling with beautiful movement and a lasting finish.",
+        included: ["Hair assessment", "Professional wash", "Heat-protective styling", "Finishing and setting"],
+        tips: "Let your stylist know your preferred volume and finish before the service begins."
+      },
+
+      {
+        id: "layer-cut",
+        title: "Layered Haircut",
+        category: "Haircut & Styling",
+        price: 799,
+        mrp: 999,
+        duration: 60,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=85",
+        description: "Beautifully balanced layers designed to add dimension, flow and movement.",
+        included: ["Hair consultation", "Sectioning and cutting", "Face-framing details", "Styling finish"],
+        tips: "Discuss your daily styling routine so the layers work naturally with your lifestyle."
+      },
+
+      {
+        id: "beard-design",
+        title: "Beard Sculpting",
+        category: "Beard & Grooming",
+        price: 249,
+        duration: 30,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=85",
+        description: "A carefully shaped beard with clean lines and a balanced silhouette.",
+        included: ["Beard consultation", "Shape and length adjustment", "Line detailing", "Finishing care"],
+        tips: "Discuss your preferred beard length and shape with your barber before starting."
+      },
+
+      {
+        id: "premium-shave",
+        title: "Premium Shave",
+        category: "Beard & Grooming",
+        price: 299,
+        duration: 30,
+        badge: "Signature",
+        image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85",
+        description: "A traditional grooming ritual with a clean, comfortable finish.",
+        included: ["Skin preparation", "Warm towel ritual", "Professional shaving", "Post-shave soothing care"],
+        tips: "Mention any skin sensitivity or preferred shaving style during consultation."
+      },
+
+      {
+        id: "hair-color",
+        title: "Global Hair Colour",
+        category: "Hair Color & Spa",
+        price: 2499,
+        duration: 120,
+        badge: "Signature",
+        image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=85",
+        description: "A personalised colour experience to complement your complexion and style.",
+        included: ["Colour consultation", "Shade selection", "Professional colour application", "Rinse and styling"],
+        tips: "Colour suitability and final pricing depend on hair length, density and previous treatments. A consultation is recommended."
+      },
+
+      {
+        id: "hair-spa",
+        title: "Botanical Hair Spa",
+        category: "Hair Color & Spa",
+        price: 999,
+        duration: 60,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=85",
+        description: "A nourishing hair ritual designed to leave your hair feeling refreshed and cared for.",
+        included: ["Hair and scalp assessment", "Nourishing treatment", "Relaxing massage", "Rinse and conditioning"],
+        tips: "Tell your stylist about any scalp sensitivities or existing hair treatments."
+      },
+
+      {
+        id: "highlights",
+        title: "Hair Highlights",
+        category: "Hair Color & Spa",
+        price: 1999,
+        duration: 120,
+        badge: "New",
+        image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=85",
+        description: "Subtle or statement highlights for personalised depth and dimension.",
+        included: ["Colour consultation", "Highlight placement", "Colour processing", "Finishing style"],
+        tips: "A strand assessment may be recommended, especially if your hair has previous colour history."
+      },
+
+      {
+        id: "classic-facial",
+        title: "Classic Refresh Facial",
+        category: "Facials & Skin",
+        price: 899,
+        duration: 50,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85",
+        description: "A refreshing facial ritual focused on cleansing and skin comfort.",
+        included: ["Skin consultation", "Gentle cleansing", "Suitable facial treatment", "Moisturising finish"],
+        tips: "Share your skin sensitivities and existing skincare products with your therapist."
+      },
+
+      {
+        id: "premium-facial",
+        title: "Premium Skin Ritual",
+        category: "Facials & Skin",
+        price: 1499,
+        duration: 75,
+        badge: "Signature",
+        image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=85",
+        description: "An elevated skin experience with carefully selected professional treatments.",
+        included: ["Detailed skin assessment", "Deep cleansing", "Professional facial treatment", "Hydration and finishing care"],
+        tips: "Please mention allergies, skin sensitivities and any active skincare treatments."
+      },
+
+      {
+        id: "bridal-makeup",
+        title: "Bridal Makeup",
+        category: "Bridal & Party",
+        price: 8999,
+        duration: 180,
+        badge: "Signature",
+        image: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=85",
+        description: "A personalised bridal beauty experience created around your individual vision.",
+        included: ["Bridal consultation", "Skin preparation", "Professional makeup application", "Finishing and setting"],
+        tips: "Advance consultation and booking are recommended. Share your event date and preferred makeup references."
+      },
+
+      {
+        id: "party-makeup",
+        title: "Party Makeup",
+        category: "Bridal & Party",
+        price: 2499,
+        duration: 90,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=800&q=85",
+        description: "An occasion-ready makeup look tailored to your outfit and personal preferences.",
+        included: ["Look consultation", "Skin preparation", "Makeup application", "Finishing and setting"],
+        tips: "Bring your outfit or accessories reference for a coordinated overall look."
+      }
+
+    ];
+
+
+    /* =====================================================
+       3. APP STATE
+       ===================================================== */
+
+    let activeCategory = "All";
+    let selectedService = null;
+    let cart = {};
+
+    const STORAGE_KEY = "maison_lumiere_booking_v1";
+
+
+    /* =====================================================
+       4. HELPERS
+       ===================================================== */
+
+    const $ = selector => document.querySelector(selector);
+
+    const formatPrice = price =>
+      "₹" + Number(price).toLocaleString("en-IN");
+
+    const escapeHTML = value =>
+      String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+
+    function imageFallback(img) {
+
+      img.onerror = null;
+
+      img.src = "data:image/svg+xml," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="900">
+          <rect width="100%" height="100%" fill="#E9E3D9"/>
+          <text x="50%" y="48%" text-anchor="middle"
+            font-family="Georgia" font-size="30" fill="#857968">
+            Maison Lumière
+          </text>
+          <text x="50%" y="54%" text-anchor="middle"
+            font-family="Arial" font-size="11" fill="#857968">
+            HAIR & BEAUTY LOUNGE
+          </text>
+        </svg>
+      `);
+    }
+
+    function notify(message) {
+
+      const toast = $("#toast");
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(window.toastTimer);
+
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function getService(id) {
+      return SERVICES.find(service => service.id === id);
+    }
+
+    function getCartCount() {
+      return Object.values(cart).reduce((a,b) => a + b,0);
+    }
+
+    function getCartTotal() {
+
+      return Object.entries(cart).reduce((total,[id,quantity]) => {
+        const service = getService(id);
+        return total + (service ? service.price * quantity : 0);
+      },0);
+    }
+
+    function getCartDuration() {
+
+      return Object.entries(cart).reduce((total,[id,quantity]) => {
+        const service = getService(id);
+        return total + (service ? service.duration * quantity : 0);
+      },0);
+    }
+
+    function formatDuration(minutes) {
+
+      const hours = Math.floor(minutes / 60);
+      const remaining = minutes % 60;
+
+      if (hours && remaining) return `${hours} hr ${remaining} min`;
+      if (hours) return `${hours} hr`;
+      return `${remaining} min`;
+    }
+
+    function getWhatsAppLink(message) {
+
+      const number = SALON_CONFIG.whatsapp.replace(/\D/g,"");
+
+      return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    }
+
+
+    /* =====================================================
+       5. CONFIGURATION APPLICATION
+       ===================================================== */
+
+    function applySalonConfig() {
+
+      const name = SALON_CONFIG.name;
+
+      document.title = `${name} | Hair & Beauty Lounge`;
+
+      $("#brandName").textContent = name;
+      $("#footerBrand").textContent = name;
+      $("#copyrightBrand").textContent = name;
+
+      $("#footerAddress").textContent = SALON_CONFIG.address;
+      $("#footerHours").innerText = SALON_CONFIG.hours;
+
+      $("#instagramHandle").textContent = SALON_CONFIG.instagramHandle;
+
+      const instagram = SALON_CONFIG.instagram;
+      const facebook = SALON_CONFIG.facebook;
+      const maps = SALON_CONFIG.maps;
+
+      $("#headerInstagram").href = instagram;
+      $("#galleryInstagram").href = instagram;
+      $("#footerInstagram").href = instagram;
+      $("#footerFacebook").href = facebook;
+
+      $("#footerMaps").href = maps;
+      $("#footerDirections").href = maps;
+
+      const whatsappLink = getWhatsAppLink(
+        `Hello ${name}, I would like to enquire about an appointment.`
+      );
+
+      $("#heroWhatsapp").href = whatsappLink;
+      $("#footerWhatsapp").href = whatsappLink;
+
+      $("#footerPhone").textContent = SALON_CONFIG.phone;
+      $("#footerPhone").href = `tel:${SALON_CONFIG.phone.replace(/\s/g,"")}`;
+
+      $("#currentYear").textContent = new Date().getFullYear();
+
+      $("#appointmentDate").min = new Date().toISOString().split("T")[0];
+    }
+
+
+    /* =====================================================
+       6. SERVICE RENDERING
+       ===================================================== */
+
+    function renderServices() {
+
+      const search = $("#serviceSearch").value.trim().toLowerCase();
+      const sort = $("#sortServices").value;
+
+      let filtered = SERVICES.filter(service => {
+
+        const categoryMatch =
+          activeCategory === "All" ||
+          service.category === activeCategory;
+
+        const searchMatch =
+          service.title.toLowerCase().includes(search) ||
+          service.category.toLowerCase().includes(search) ||
+          service.description.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+      });
+
+      if (sort === "low") {
+        filtered.sort((a,b) => a.price - b.price);
+      }
+
+      if (sort === "high") {
+        filtered.sort((a,b) => b.price - a.price);
+      }
+
+      $("#serviceCount").textContent = filtered.length;
+
+      $("#noServices").classList.toggle("hidden",filtered.length !== 0);
+
+      $("#servicesGrid").innerHTML = filtered.map(service => `
+
+        <article class="service-card group">
+
+          <div class="service-image-wrap cursor-pointer" onclick="openDetail('${service.id}')">
+
+            <img
+              src="${service.image}"
+              alt="${escapeHTML(service.title)}"
+              loading="lazy"
+              onerror="imageFallback(this)"
+            >
+
+            <span class="duration-pill">${service.duration} MIN</span>
+
+            ${service.badge ? `<span class="badge-tag">${escapeHTML(service.badge)}</span>` : ""}
+
+          </div>
+
+          <div class="p-5">
+
+            <p class="text-[8px] uppercase tracking-[.16em] text-gold mb-3">
+              ${escapeHTML(service.category)}
+            </p>
+
+            <h3 onclick="openDetail('${service.id}')" class="serif text-xl cursor-pointer hover:text-[#9C8041] transition-colors">
+              ${escapeHTML(service.title)}
+            </h3>
+
+            <p class="text-[10px] text-taupe leading-6 mt-3 min-h-[48px]">
+              ${escapeHTML(service.description)}
+            </p>
+
+            <div class="flex justify-between items-center mt-5 pt-4 border-t border-black/10">
+
+              <div>
+                <p class="serif text-xl">${formatPrice(service.price)}</p>
+
+                ${service.mrp ? `<p class="text-[9px] text-taupe line-through">${formatPrice(service.mrp)}</p>` : ""}
+
+              </div>
+
+              <button
+                onclick="addToCart('${service.id}')"
+                class="text-[9px] uppercase tracking-wider border-b border-gold pb-2 hover:text-[#A18748] min-h-[40px]"
+              >
+                + Add to Booking
+              </button>
+
+            </div>
+
+            <button
+              onclick="openDetail('${service.id}')"
+              class="text-[8px] uppercase tracking-[.14em] text-taupe mt-5 flex items-center gap-2 hover:text-espresso"
+            >
+              View Details <i data-lucide="arrow-up-right" class="w-3"></i>
+            </button>
+
+          </div>
+
+        </article>
+
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+
+    /* =====================================================
+       7. CATEGORY FILTERS
+       ===================================================== */
+
+    $("#categoryFilters").addEventListener("click",event => {
+
+      const button = event.target.closest("[data-category]");
+
+      if (!button) return;
+
+      activeCategory = button.dataset.category;
+
+      document.querySelectorAll(".category-pill").forEach(pill => {
+        pill.classList.toggle("active",pill === button);
+      });
+
+      renderServices();
+    });
+
+
+    $("#serviceSearch").addEventListener("input",renderServices);
+
+    $("#sortServices").addEventListener("change",renderServices);
+
+    function resetFilters() {
+
+      activeCategory = "All";
+
+      $("#serviceSearch").value = "";
+      $("#sortServices").value = "featured";
+
+      document.querySelectorAll(".category-pill").forEach(pill => {
+        pill.classList.toggle("active",pill.dataset.category === "All");
+      });
+
+      renderServices();
+    }
+
+
+    /* =====================================================
+       8. SERVICE DETAILS DRAWER
+       ===================================================== */
+
+    function openDetail(id) {
+
+      const service = getService(id);
+
+      if (!service) return;
+
+      selectedService = service;
+
+      $("#detailContent").innerHTML = `
+
+        <div class="h-[280px] md:h-[340px] overflow-hidden bg-linen">
+          <img
+            src="${service.image}"
+            alt="${escapeHTML(service.title)}"
+            onerror="imageFallback(this)"
+          >
+        </div>
+
+        <div class="p-6 md:p-8">
+
+          <p class="section-label mb-4">${escapeHTML(service.category)}</p>
+
+          <h2 class="serif text-3xl md:text-4xl leading-tight">
+            ${escapeHTML(service.title)}
+          </h2>
+
+          <div class="flex items-center gap-5 mt-5 text-[9px] text-taupe uppercase tracking-widest">
+
+            <span class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4"></i>
+              ${service.duration} Minutes
+            </span>
+
+            <span class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4"></i>
+              ${escapeHTML(service.badge || "Experience")}
+            </span>
+
+          </div>
+
+          <p class="text-xs text-taupe leading-7 mt-7">
+            ${escapeHTML(service.description)}
+          </p>
+
+          <div class="border-t border-black/10 mt-8 pt-7">
+
+            <h3 class="serif text-2xl mb-5">What's included</h3>
+
+            <div class="space-y-4">
+
+              ${service.included.map(item => `
+                <div class="flex gap-3 items-start text-xs text-taupe">
+                  <i data-lucide="check" class="w-4 text-gold shrink-0"></i>
+                  ${escapeHTML(item)}
+                </div>
+              `).join("")}
+
+            </div>
+
+          </div>
+
+          <div class="bg-linen p-5 mt-8">
+
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="lightbulb" class="w-4 text-gold"></i>
+              <h3 class="text-[9px] uppercase tracking-widest">Before Your Visit</h3>
+            </div>
+
+            <p class="text-[11px] text-taupe leading-7">
+              ${escapeHTML(service.tips)}
+            </p>
+
+          </div>
+
+          <div class="border-t border-black/10 mt-8 pt-6 flex justify-between items-center">
+
+            <div>
+              <p class="text-[9px] uppercase tracking-widest text-taupe">Treatment Price</p>
+              <p class="serif text-3xl mt-1">${formatPrice(service.price)}</p>
+            </div>
+
+            <span class="text-[10px] text-taupe">${service.duration} min</span>
+
+          </div>
+
+          <button onclick="addToCart('${service.id}');closeDetail()" class="primary-btn w-full mt-7">
+            Add to Booking <i data-lucide="plus" class="w-4"></i>
+          </button>
+
+          <a
+            href="${getWhatsAppLink(`Hello ${SALON_CONFIG.name}, I would like to enquire about ${service.title} (${formatPrice(service.price)}).`)}"
+            target="_blank"
+            rel="noopener"
+            class="outline-btn flex items-center justify-center gap-3 mt-3"
+          >
+            Instant WhatsApp Book ↗
+          </a>
+
+        </div>
+      `;
+
+      $("#detailOverlay").classList.add("open");
+      $("#detailDrawer").classList.add("open");
+
+      document.body.classList.add("locked");
+
+      lucide.createIcons();
+    }
+
+    function closeDetail() {
+
+      $("#detailOverlay").classList.remove("open");
+      $("#detailDrawer").classList.remove("open");
+
+      if (!$("#bookingDrawer").classList.contains("open") &&
+          !$("#infoModal").classList.contains("open")) {
+        document.body.classList.remove("locked");
+      }
+    }
+
+
+    /* =====================================================
+       9. BOOKING CART
+       ===================================================== */
+
+    function saveCart() {
+
+      try {
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(cart));
+      } catch(error) {
+        console.warn("Booking storage unavailable.");
+      }
+    }
+
+    function loadCart() {
+
+      try {
+
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+        if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+
+          SERVICES.forEach(service => {
+
+            const quantity = Number(saved[service.id]);
+
+            if (Number.isInteger(quantity) && quantity > 0 && quantity <= 50) {
+              cart[service.id] = quantity;
+            }
+
+          });
+
+        }
+
+      } catch(error) {
+        cart = {};
+      }
+    }
+
+    function addToCart(id) {
+
+      if (!getService(id)) return;
+
+      cart[id] = (cart[id] || 0) + 1;
+
+      saveCart();
+      updateCart();
+
+      notify("Treatment added to your booking.");
+    }
+
+    function changeQuantity(id,amount) {
+
+      if (!getService(id)) return;
+
+      cart[id] = (cart[id] || 0) + amount;
+
+      if (cart[id] <= 0) delete cart[id];
+
+      saveCart();
+      updateCart();
+      renderBooking();
+    }
+
+    function removeFromCart(id) {
+
+      delete cart[id];
+
+      saveCart();
+      updateCart();
+      renderBooking();
+
+      notify("Treatment removed.");
+    }
+
+    function updateCart() {
+
+      const count = getCartCount();
+      const total = getCartTotal();
+      const duration = getCartDuration();
+
+      $("#bagCount").textContent = count;
+
+      $("#trayCount").textContent =
+        `${count} treatment${count === 1 ? "" : "s"}`;
+
+      $("#trayDuration").textContent = formatDuration(duration);
+      $("#trayPrice").textContent = formatPrice(total);
+
+      $("#bookingTray").classList.toggle("visible",count > 0);
+
+      $("#bagCount").classList.toggle("hidden",count === 0);
+    }
+
+
+    /* =====================================================
+       10. BOOKING DRAWER
+       ===================================================== */
+
+    function openBooking() {
+
+      renderBooking();
+
+      $("#bookingOverlay").classList.add("open");
+      $("#bookingDrawer").classList.add("open");
+
+      document.body.classList.add("locked");
+    }
+
+    function closeBooking() {
+
+      $("#bookingOverlay").classList.remove("open");
+      $("#bookingDrawer").classList.remove("open");
+
+      if (!$("#detailDrawer").classList.contains("open") &&
+          !$("#infoModal").classList.contains("open")) {
+        document.body.classList.remove("locked");
+      }
+    }
+
+    function renderBooking() {
+
+      const items = Object.entries(cart);
+
+      const empty = items.length === 0;
+
+      $("#bookingEmpty").classList.toggle("hidden",!empty);
+      $("#bookingSummary").classList.toggle("hidden",empty);
+
+      if (empty) {
+        $("#bookingItems").innerHTML = "";
+        return;
+      }
+
+      $("#bookingItems").innerHTML = items.map(([id,quantity]) => {
+
+        const service = getService(id);
+
+        if (!service) return "";
+
+        return `
+
+          <div class="flex gap-4 py-5 border-b border-black/10">
+
+            <div class="w-20 h-24 bg-linen shrink-0 overflow-hidden">
+              <img
+                src="${service.image}"
+                alt="${escapeHTML(service.title)}"
+                onerror="imageFallback(this)"
+              >
+            </div>
+
+            <div class="flex-1 min-w-0">
+
+              <h3 class="serif text-lg">${escapeHTML(service.title)}</h3>
+
+              <p class="text-[9px] uppercase tracking-wider text-taupe mt-2">
+                ${service.duration} min · ${escapeHTML(service.category)}
+              </p>
+
+              <p class="text-sm mt-3">${formatPrice(service.price * quantity)}</p>
+
+              <div class="flex items-center gap-3 mt-3">
+
+                <div class="flex items-center border border-black/10">
+
+                  <button onclick="changeQuantity('${id}',-1)" class="w-9 h-9 flex items-center justify-center hover:bg-linen" aria-label="Decrease quantity">
+                    −
+                  </button>
+
+                  <span class="text-xs w-6 text-center">${quantity}</span>
+
+                  <button onclick="changeQuantity('${id}',1)" class="w-9 h-9 flex items-center justify-center hover:bg-linen" aria-label="Increase quantity">
+                    +
+                  </button>
+
+                </div>
+
+                <button onclick="removeFromCart('${id}')" class="text-[9px] text-taupe underline underline-offset-4">
+                  Remove
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+      $("#summaryCount").textContent = getCartCount();
+      $("#summaryDuration").textContent = formatDuration(getCartDuration());
+      $("#summaryPrice").textContent = formatPrice(getCartTotal());
+
+      lucide.createIcons();
+    }
+
+
+    /* =====================================================
+       11. BOOKING SUMMARY
+       ===================================================== */
+
+    function generateBookingId() {
+
+      return "ML-" + Date.now().toString().slice(-8);
+    }
+
+    function generateBookingMessage(formData,bookingId) {
+
+      const date = formData.get("appointmentDate");
+
+      const items = Object.entries(cart).map(([id,quantity]) => {
+
+        const service = getService(id);
+
+        return service
+          ? `• ${service.title} x${quantity} | ${formatPrice(service.price * quantity)} | ${service.duration * quantity} min`
+          : "";
+
+      }).filter(Boolean);
+
+      const timestamp = new Intl.DateTimeFormat("en-IN",{
+        dateStyle:"medium",
+        timeStyle:"short",
+        timeZone:"Asia/Kolkata"
+      }).format(new Date());
+
+      return [
+
+        `*APPOINTMENT REQUEST*`,
+        `*${SALON_CONFIG.name}*`,
+        ``,
+        `Booking ID: ${bookingId}`,
+        `Requested on: ${timestamp} IST`,
+        ``,
+        `*CUSTOMER DETAILS*`,
+        `Name: ${formData.get("customerName")}`,
+        `Phone: ${formData.get("customerPhone")}`,
+        ``,
+        `*SELECTED TREATMENTS*`,
+        ...items,
+        ``,
+        `Total treatments: ${getCartCount()}`,
+        `Estimated duration: ${formatDuration(getCartDuration())}`,
+        `Subtotal: ${formatPrice(getCartTotal())}`,
+        ``,
+        `*PREFERRED APPOINTMENT*`,
+        `Date: ${date}`,
+        `Time: ${formData.get("appointmentTime")}`,
+        ``,
+        `Notes: ${formData.get("customerNotes") || "None"}`,
+        ``,
+        `Please confirm availability and final pricing. Thank you!`
+
+      ].join("\n");
+    }
+
+
+    function validateBookingForm() {
+
+      if (getCartCount() === 0) {
+        notify("Please select a treatment first.");
+        return false;
+      }
+
+      const form = $("#appointmentForm");
+
+      if (!form.reportValidity()) return false;
+
+      return true;
+    }
+
+
+    $("#appointmentForm").addEventListener("submit",event => {
+
+      event.preventDefault();
+
+      if (!validateBookingForm()) return;
+
+      const formData = new FormData(event.currentTarget);
+
+      const bookingId = generateBookingId();
+
+      const message = generateBookingMessage(formData,bookingId);
+
+      const whatsappURL = getWhatsAppLink(message);
+
+      window.open(whatsappURL,"_blank","noopener,noreferrer");
+
+      notify("Your WhatsApp booking request is ready.");
+    });
+
+
+    function copyBookingSummary() {
+
+      if (!validateBookingForm()) return;
+
+      const formData = new FormData($("#appointmentForm"));
+
+      const message = generateBookingMessage(
+        formData,
+        generateBookingId()
+      );
+
+      if (navigator.clipboard && window.isSecureContext) {
+
+        navigator.clipboard.writeText(message)
+          .then(() => notify("Booking summary copied."))
+          .catch(() => fallbackCopy(message));
+
+      } else {
+
+        fallbackCopy(message);
+
+      }
+    }
+
+    function fallbackCopy(text) {
+
+      const textarea = document.createElement("textarea");
+
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
+
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        notify("Booking summary copied.");
+      } catch(error) {
+        notify("Unable to copy. Please try again.");
+      }
+
+      textarea.remove();
+    }
+
+
+    /* =====================================================
+       12. INFORMATION MODALS
+       ===================================================== */
+
+    const MODAL_CONTENT = {
+
+      faq: {
+
+        title: "Frequently Asked Questions",
+
+        body: `
+
+          <div class="faq-row">
+            <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center py-5 text-left gap-4">
+              <span class="text-espresso">Do I need an appointment?</span>
+              <i data-lucide="chevron-down" class="w-4 faq-chevron shrink-0"></i>
+            </button>
+            <div class="faq-answer">
+              Walk-ins are welcome. However, appointments are recommended for longer treatments and bridal services.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center py-5 text-left gap-4">
+              <span class="text-espresso">How do I confirm my booking?</span>
+              <i data-lucide="chevron-down" class="w-4 faq-chevron shrink-0"></i>
+            </button>
+            <div class="faq-answer">
+              Submit your preferred appointment details through WhatsApp. Our team will respond with availability and confirmation.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center py-5 text-left gap-4">
+              <span class="text-espresso">Can I request a particular stylist?</span>
+              <i data-lucide="chevron-down" class="w-4 faq-chevron shrink-0"></i>
+            </button>
+            <div class="faq-answer">
+              Yes. Mention your preferred stylist in the appointment notes and we will do our best to accommodate your request.
+            </div>
+          </div>
+
+          <div class="faq-row">
+            <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center py-5 text-left gap-4">
+              <span class="text-espresso">Can treatments be customised?</span>
+              <i data-lucide="chevron-down" class="w-4 faq-chevron shrink-0"></i>
+            </button>
+            <div class="faq-answer">
+              Absolutely. Our team can discuss suitable treatment options during your consultation.
+            </div>
+          </div>
+
+        `
+      },
+
+      policy: {
+
+        title: "Pricing & Policies",
+
+        body: `
+
+          <h3 class="serif text-xl text-espresso mb-3">Transparent Pricing</h3>
+
+          <p>
+            Prices displayed on this website are indicative. Final pricing may vary according to hair length, product requirements, treatment complexity and individual consultation.
+          </p>
+
+          <h3 class="serif text-xl text-espresso mt-7 mb-3">Appointments</h3>
+
+          <p>
+            WhatsApp submissions are appointment requests, not confirmed bookings. The salon will confirm your preferred date and time separately.
+          </p>
+
+          <h3 class="serif text-xl text-espresso mt-7 mb-3">Rescheduling</h3>
+
+          <p>
+            If your plans change, please contact the salon in advance so that an alternative appointment can be arranged.
+          </p>
+
+          <h3 class="serif text-xl text-espresso mt-7 mb-3">Consultations</h3>
+
+          <p>
+            Colour, bridal and specialised treatments may require an advance consultation before a final price and appointment duration can be confirmed.
+          </p>
+
+        `
+      },
+
+      aftercare: {
+
+        title: "Aftercare Rituals",
+
+        body: `
+
+          <h3 class="serif text-xl text-espresso mb-3">Haircare</h3>
+
+          <p>
+            Use products suitable for your hair type. Follow your stylist's recommendations for washing, conditioning and styling.
+          </p>
+
+          <h3 class="serif text-xl text-espresso mt-7 mb-3">Hair Colour</h3>
+
+          <p>
+            Follow the recommended colour-care routine and use suitable colour-maintenance products. Ask your stylist when your next touch-up may be appropriate.
+          </p>
+
+          <h3 class="serif text-xl text-espresso mt-7 mb-3">Skincare</h3>
+
+          <p>
+            Follow your therapist's post-treatment recommendations. Keep your routine gentle and use sun protection when advised.
+          </p>
+
+          <h3 class="serif text-xl text-espresso mt-7 mb-3">Grooming</h3>
+
+          <p>
+            Maintain your preferred shape with regular grooming and use suitable moisturising products to keep your skin comfortable.
+          </p>
+
+          <p class="mt-7 text-espresso">
+            Every treatment deserves a little thoughtful care afterwards.
+          </p>
+
+        `
+      }
+
+    };
+
+
+    function openModal(type) {
+
+      const data = MODAL_CONTENT[type];
+
+      if (!data) return;
+
+      $("#modalTitle").textContent = data.title;
+      $("#modalBody").innerHTML = data.body;
+
+      $("#infoOverlay").classList.add("open");
+      $("#infoModal").classList.add("open");
+
+      document.body.classList.add("locked");
+
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+
+      $("#infoOverlay").classList.remove("open");
+      $("#infoModal").classList.remove("open");
+
+      if (!$("#bookingDrawer").classList.contains("open") &&
+          !$("#detailDrawer").classList.contains("open")) {
+        document.body.classList.remove("locked");
+      }
+    }
+
+    function toggleFaq(button) {
+
+      const row = button.closest(".faq-row");
+
+      row.classList.toggle("open");
+
+      lucide.createIcons();
+    }
+
+
+    /* =====================================================
+       13. HEADER SEARCH
+       ===================================================== */
+
+    $("#searchToggle").addEventListener("click",() => {
+
+      $("#searchPanel").classList.toggle("open");
+
+      if ($("#searchPanel").classList.contains("open")) {
+        $("#headerSearch").focus();
+      }
+    });
+
+    $("#closeSearch").addEventListener("click",() => {
+
+      $("#searchPanel").classList.remove("open");
+
+      $("#headerSearch").value = "";
+    });
+
+    $("#headerSearch").addEventListener("input",event => {
+
+      $("#serviceSearch").value = event.target.value;
+
+      renderServices();
+
+      if (event.target.value.trim()) {
+        document.querySelector("#services").scrollIntoView({
+          behavior:"smooth"
+        });
+      }
+
+    });
+
+
+    /* =====================================================
+       14. MOBILE NAVIGATION
+       ===================================================== */
+
+    $("#mobileMenuToggle").addEventListener("click",() => {
+
+      $("#mobileMenu").classList.toggle("hidden");
+
+      const isOpen = !$("#mobileMenu").classList.contains("hidden");
+
+      $("#mobileMenuToggle").innerHTML = isOpen
+        ? '<i data-lucide="x" class="w-5"></i>'
+        : '<i data-lucide="menu" class="w-5"></i>';
+
+      lucide.createIcons();
+    });
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+
+      link.addEventListener("click",() => {
+
+        $("#mobileMenu").classList.add("hidden");
+
+        $("#mobileMenuToggle").innerHTML =
+          '<i data-lucide="menu" class="w-5"></i>';
+
+        lucide.createIcons();
+      });
+
+    });
+
+
+    /* =====================================================
+       15. KEYBOARD ACCESSIBILITY
+       ===================================================== */
+
+    document.addEventListener("keydown",event => {
+
+      if (event.key === "Escape") {
+
+        closeDetail();
+        closeBooking();
+        closeModal();
+
+        $("#searchPanel").classList.remove("open");
+
+        $("#mobileMenu").classList.add("hidden");
+
+      }
+
+    });
+
+
+    /* =====================================================
+       16. INITIALISE
+       ===================================================== */
+
+    function initialiseSalon() {
+
+      applySalonConfig();
+
+      loadCart();
+
+      renderServices();
+
+      updateCart();
+
+      lucide.createIcons();
+
+    }
+
+    initialiseSalon();
+
+  </script>
+
+</body>
+</html>

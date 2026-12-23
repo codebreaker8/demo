@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VERDANT ATHLETIC — Luxury modern fitness club and performance training studio featuring strength floors, 1-on-1 coaching, contrast recovery suites, and metabolic conditioning." />
+  <title>VERDANT ATHLETIC — Luxury Fitness &amp; Performance Studio</title>
+
+  <!-- Google Fonts: Space Grotesk + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. BASE RESET & DYNAMIC CSS CUSTOM PROPERTIES
+       Colors are dynamically injected onto :root by JS THEME_TOKENS + applyTheme().
+       Default fallback tokens are declared here to eliminate any flash of unstyled content.
+       ========================================================================= */
+    :root {
+      --bg: #050706;
+      --surface: #0B100D;
+      --surface-alt: #121A15;
+      --border: #1E2B23;
+      --border-strong: #2E4738;
+      --text: #F4F7F5;
+      --text-muted: #97A89E;
+      --text-subtle: #5E7065;
+      --primary: #10B981;
+      --primary-hover: #34D399;
+      --accent: #84CC16;
+      --gradient-primary: linear-gradient(135deg, #10B981 0%, #84CC16 100%);
+      --gradient-glow: radial-gradient(circle at top right, rgba(16, 185, 129, 0.22), rgba(5, 7, 6, 0) 60%);
+      --header-bg: rgba(5, 7, 6, 0.88);
+      --primary-soft: rgba(16, 185, 129, 0.12);
+      --primary-ring: rgba(16, 185, 129, 0.35);
+
+      /* Typography & Spacing Tokens */
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --section-pad: clamp(4.5rem, 9vw, 8rem);
+      --container-max: 1240px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-out), color 0.35s var(--ease-out);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gradient-text {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Container & Section Layout */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    section {
+      position: relative;
+      padding: var(--section-pad) 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-header.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.15rem;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Ambient section glow */
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-glow);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.7rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), background 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: #030705;
+      box-shadow: 0 8px 28px -6px var(--primary-ring);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -6px var(--primary-ring);
+    }
+
+    .btn-ghost {
+      background: rgba(11, 16, 13, 0.65);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.62rem 1.25rem;
+      font-size: 0.84rem;
+    }
+
+    /* Image fallback wrapper */
+    .img-frame {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b1410 0%, #162920 55%, #070d0a 100%);
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       2. STICKY GLASS NAVIGATION BAR
+       ========================================================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.15rem 0;
+      transition: background-color 0.35s var(--ease-out), backdrop-filter 0.35s var(--ease-out), border-color 0.35s var(--ease-out), padding 0.35s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background-color: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+      padding: 0.82rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.25s var(--ease-out);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+      transition: width 0.28s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: rgba(11, 16, 13, 0.7);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: border-color 0.25s var(--ease-out), color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      color: var(--text);
+      box-shadow: 0 0 18px -4px var(--primary-ring);
+    }
+
+    .theme-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(5, 7, 6, 0.96);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-12px);
+      transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out);
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* =========================================================================
+       3. HERO SECTION & LIVE COUNTDOWN OFFER
+       ========================================================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 7rem;
+      padding-bottom: 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(135deg, #050a08 0%, #0d1d16 55%, #040705 100%);
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      opacity: 0.42;
+      filter: contrast(1.08) saturate(0.75);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(16, 185, 129, 0.24), transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(132, 204, 22, 0.12), transparent 45%),
+        linear-gradient(180deg, rgba(5, 7, 6, 0.72) 0%, rgba(5, 7, 6, 0.56) 45%, var(--bg) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.03;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Countdown Glass Card */
+    .countdown-card {
+      background: rgba(11, 16, 13, 0.72);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 3vw, 2.2rem);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countdown-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+    }
+
+    .countdown-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .countdown-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary-hover);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(132, 204, 22, 0.12);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .countdown-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .countdown-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.45rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cd-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 0.4rem;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 700;
+      line-height: 1;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.32rem;
+    }
+
+    .cd-unit {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .countdown-card .btn {
+      width: 100%;
+    }
+
+    /* =========================================================================
+       4. SERVICES CATALOGUE (FILTERABLE GRID)
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-pill {
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-pill.active {
+      background: var(--gradient-primary);
+      border-color: transparent;
+      color: #030705;
+      font-weight: 600;
+      box-shadow: 0 6px 22px -6px var(--primary-ring);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      transition: opacity 0.28s var(--ease-out);
+    }
+
+    .services-grid.fading {
+      opacity: 0;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-strong);
+      box-shadow: 0 22px 44px -22px var(--primary-ring);
+    }
+
+    .service-card:hover .img-frame img {
+      transform: scale(1.06);
+    }
+
+    .service-media {
+      height: 195px;
+      position: relative;
+    }
+
+    .service-tag {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 7, 6, 0.82);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--primary-hover);
+      letter-spacing: 0.04em;
+    }
+
+    .service-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .service-meta {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .service-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .service-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .service-features {
+      list-style: none;
+      display: grid;
+      gap: 0.42rem;
+      margin-bottom: 1.4rem;
+      margin-top: auto;
+    }
+
+    .service-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .service-features svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       5. TRAINERS SHOWCASE & REVIEWS
+       ========================================================================= */
+    .trainers-section {
+      background: linear-gradient(180deg, var(--bg) 0%, #070d09 50%, var(--bg) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .trainer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+    }
+
+    .trainer-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+    }
+
+    .trainer-card:hover .img-frame img {
+      transform: scale(1.05);
+    }
+
+    .trainer-photo {
+      height: 290px;
+      position: relative;
+    }
+
+    .trainer-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(11, 16, 13, 0.95) 100%);
+    }
+
+    .trainer-exp {
+      position: absolute;
+      bottom: 0.9rem;
+      right: 0.9rem;
+      z-index: 2;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(5, 7, 6, 0.8);
+      border: 1px solid var(--border-strong);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .trainer-info {
+      padding: 1.3rem 1.4rem 1.5rem;
+    }
+
+    .trainer-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .trainer-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .trainer-cert {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-bottom: 0.85rem;
+    }
+
+    .trainer-quote {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      font-style: italic;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--primary);
+    }
+
+    /* Reviews Grid */
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .review-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.2rem;
+      color: var(--primary);
+    }
+
+    .metric-badge {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.28rem 0.72rem;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--primary-hover);
+      white-space: nowrap;
+    }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .review-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .review-author strong {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .review-author span {
+      color: var(--text-subtle);
+    }
+
+    /* =========================================================================
+       6. INTERACTIVE PRICING PLANS & COMPARISON MATRIX
+       ========================================================================= */
+    .billing-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .billing-switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0.35rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      min-width: 320px;
+    }
+
+    .billing-slider {
+      position: absolute;
+      top: 0.35rem;
+      bottom: 0.35rem;
+      left: 0.35rem;
+      width: calc(50% - 0.35rem);
+      border-radius: var(--radius-pill);
+      background: var(--gradient-primary);
+      transition: transform 0.38s var(--ease-out);
+      z-index: 0;
+    }
+
+    .billing-switch.yearly .billing-slider {
+      transform: translateX(100%);
+    }
+
+    .billing-btn {
+      position: relative;
+      z-index: 1;
+      padding: 0.65rem 1.25rem;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.3s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .billing-btn.active {
+      color: #030705;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+      align-items: stretch;
+      margin-bottom: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+    }
+
+    .plan-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-strong);
+    }
+
+    .plan-card.popular {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, var(--surface) 42%);
+      border-color: var(--primary);
+      box-shadow: 0 22px 52px -20px var(--primary-ring);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.28rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--gradient-primary);
+      color: #030705;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 1.35rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .plan-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    .plan-price-block {
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.45rem;
+    }
+
+    .plan-price span {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+
+    .plan-billing-meta {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      min-height: 1.2rem;
+    }
+
+    .savings-badge {
+      display: inline-block;
+      margin-top: 0.55rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(132, 204, 22, 0.14);
+      color: var(--accent);
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+      flex: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .plan-features svg {
+      color: var(--primary);
+      margin-top: 0.18rem;
+      flex-shrink: 0;
+    }
+
+    /* Comparison Matrix */
+    .matrix-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .matrix-header {
+      padding: 1.35rem 1.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .matrix-header h3 {
+      font-size: 1.15rem;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.88rem;
+    }
+
+    table.matrix th,
+    table.matrix td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.matrix th {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    table.matrix th:not(:first-child),
+    table.matrix td:not(:first-child) {
+      text-align: center;
+    }
+
+    table.matrix td:first-child {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    table.matrix tr:last-child td {
+      border-bottom: none;
+    }
+
+    .check-yes {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .check-no {
+      color: var(--text-subtle);
+    }
+
+    /* =========================================================================
+       7. MODAL & TOAST NOTIFICATION
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 5, 4, 0.8);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-out);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative;
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.32s var(--ease-out);
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .modal-close:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .modal-box h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .form-error {
+      font-size: 0.76rem;
+      color: #f87171;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 300;
+      background: var(--surface-alt);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.85), 0 0 24px -8px var(--primary-ring);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.38s var(--ease-out), opacity 0.38s var(--ease-out);
+      max-width: 380px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: #030705;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       8. FOOTER
+       ========================================================================= */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: #040605;
+      padding: 4rem 0 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr auto;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 300px;
+      margin-top: 0.9rem;
+    }
+
+    .footer h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-hover);
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.7rem;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .social-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-hover);
+      box-shadow: 0 0 18px -4px var(--primary-ring);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .back-top:hover {
+      color: var(--primary-hover);
+    }
+
+    /* =========================================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 980px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links, .nav-actions .btn-primary {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .theme-toggle span.theme-label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .billing-switch {
+        min-width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       STICKY GLASS NAVIGATION BAR
+       ======================================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="VERDANT ATHLETIC Home">
+        <span class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 17L9.5 6L13 13L16 8L20 17H4Z" stroke="url(#logoGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="4" y1="6" x2="20" y2="17" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981"/>
+                <stop offset="1" stop-color="#84CC16"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span>VERDANT</span>
+      </a>
+
+      <ul class="nav-links" role="navigation" aria-label="Primary">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color gradient theme">
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-label" id="themeLabel">Emerald</span>
+        </button>
+        <button class="btn btn-primary btn-sm" type="button" onclick="openInquiryModal('Membership Inquiry')">Join Now</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#services" class="drawer-link">Services</a>
+    <a href="#trainers" class="drawer-link">Trainers</a>
+    <a href="#reviews" class="drawer-link">Reviews</a>
+    <a href="#pricing" class="drawer-link">Pricing</a>
+    <button class="btn btn-primary" type="button" onclick="closeMobileMenu(); openInquiryModal('Membership Inquiry');">Join Now</button>
+  </div>
+
+  <!-- =======================================================================
+       HERO SECTION + LIVE COUNTDOWN OFFER
+       ======================================================================= -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg">
+        <img
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80"
+          alt="Luxury dark modern gym interior with strength racks and dramatic lighting"
+        />
+      </div>
+      <div class="hero-scrim"></div>
+
+      <div class="container hero-content">
+        <div class="reveal is-visible">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>ELITE TRAINING &bull; MODERN RECOVERY</span>
+          <h1 class="hero-title">
+            Forge Power.<br />
+            <span class="gradient-text">Master Every Rep.</span>
+          </h1>
+          <p class="hero-desc">
+            A high-contrast obsidian training sanctuary engineered for serious lifters, hybrid athletes, and professionals seeking calibrated strength floors, elite coaching, and contrast recovery.
+          </p>
+          <div class="hero-ctas">
+            <a href="#pricing" class="btn btn-primary">Explore Plans</a>
+            <a href="#services" class="btn btn-ghost">View Services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong class="tabular-nums">15+</strong>
+              <span>Specialized Programs</span>
+            </div>
+            <div class="stat-item">
+              <strong class="tabular-nums">20+</strong>
+              <span>Certified Coaches</span>
+            </div>
+            <div class="stat-item">
+              <strong class="tabular-nums">5 AM – 11 PM</strong>
+              <span>Open Daily</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Countdown Offer Card -->
+        <aside class="countdown-card reveal is-visible" aria-label="Limited membership offer countdown">
+          <div class="countdown-label">
+            <span class="countdown-tag">Founder's Allocation</span>
+            <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+          </div>
+          <h3>Yearly Membership Bonus Ends In</h3>
+          <p id="countdownSubtitle">Lock in up to 25% off annual tiers plus 2 complimentary 1-on-1 performance assessments.</p>
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="cd-box">
+              <span class="cd-num tabular-nums" id="cdDays">00</span>
+              <span class="cd-unit">Days</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num tabular-nums" id="cdHours">00</span>
+              <span class="cd-unit">Hours</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num tabular-nums" id="cdMins">00</span>
+              <span class="cd-unit">Mins</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num tabular-nums" id="cdSecs">00</span>
+              <span class="cd-unit">Secs</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="button" onclick="openInquiryModal('Yearly Founder Offer')">Claim Annual Bonus</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SERVICES CATALOGUE (INTERACTIVE FILTERABLE GRID)
+         ===================================================================== -->
+    <section id="services">
+      <div class="ambient-glow"></div>
+      <div class="container" style="position: relative; z-index: 1;">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Performance Ecosystem</span>
+          <h2 class="section-title">Everything You Need to <span class="gradient-text">Train at Peak</span></h2>
+          <p class="section-subtitle">
+            Filter through our eight specialized training, coaching, nutrition, and recovery disciplines designed to work together under one roof.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter gym services">
+          <button class="filter-pill active" data-category="All" role="tab" aria-selected="true">All Services</button>
+          <button class="filter-pill" data-category="Strength" role="tab" aria-selected="false">Strength</button>
+          <button class="filter-pill" data-category="Cardio & HIIT" role="tab" aria-selected="false">Cardio &amp; HIIT</button>
+          <button class="filter-pill" data-category="Personal Coaching" role="tab" aria-selected="false">Personal Coaching</button>
+          <button class="filter-pill" data-category="Recovery" role="tab" aria-selected="false">Recovery</button>
+          <button class="filter-pill" data-category="Nutrition" role="tab" aria-selected="false">Nutrition</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Rendered by renderServices() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TRAINER SHOWCASE & REVIEWS
+         ===================================================================== -->
+    <section id="trainers" class="trainers-section">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Elite Coaching Roster</span>
+          <h2 class="section-title">Led by <span class="gradient-text">Obsessed Specialists</span></h2>
+          <p class="section-subtitle">
+            Every coach on the floor brings measurable athletic credentials, biomechanics mastery, and relentless accountability.
+          </p>
+        </div>
+
+        <div class="trainers-grid reveal" id="trainersGrid">
+          <!-- Rendered by renderTrainers() -->
+        </div>
+
+        <!-- Member Reviews -->
+        <div id="reviews" style="padding-top: 2rem;">
+          <div class="reviews-header reveal">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-dot"></span>Verified Results</span>
+              <h2 class="section-title" style="margin-bottom: 0;">Member <span class="gradient-text">Reviews</span></h2>
+            </div>
+            <p class="section-subtitle" style="max-width: 380px;">
+              Real strength gains, body recomposition metrics, and coaching feedback from our active community.
+            </p>
+          </div>
+          <div class="reviews-grid reveal" id="reviewsGrid">
+            <!-- Rendered by renderReviews() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PRICING PLANS — MONTHLY & YEARLY PACKAGES
+         ===================================================================== -->
+    <section id="pricing">
+      <div class="ambient-glow"></div>
+      <div class="container" style="position: relative; z-index: 1;">
+        <div class="section-header center reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Transparent Memberships</span>
+          <h2 class="section-title">Invest in Your <span class="gradient-text">Strongest Year</span></h2>
+          <p class="section-subtitle">
+            Switch between flexible monthly billing and yearly packages to unlock up to 25% savings plus complimentary recovery and diagnostics.
+          </p>
+        </div>
+
+        <!-- Billing Cycle Toggle -->
+        <div class="billing-toggle-wrap reveal">
+          <div class="billing-switch" id="billingSwitch" role="group" aria-label="Billing frequency">
+            <div class="billing-slider" aria-hidden="true"></div>
+            <button class="billing-btn active" id="btnMonthly" type="button" onclick="toggleBillingCycle('monthly')">Monthly</button>
+            <button class="billing-btn" id="btnYearly" type="button" onclick="toggleBillingCycle('yearly')">Yearly (Save 25%)</button>
+          </div>
+        </div>
+
+        <!-- 4 Membership Tiers -->
+        <div class="plans-grid reveal" id="plansGrid">
+          <!-- Rendered by renderPlans() -->
+        </div>
+
+        <!-- Comparison Matrix -->
+        <div class="matrix-wrap reveal">
+          <div class="matrix-header">
+            <h3>Monthly vs. Yearly Full Comparison Matrix</h3>
+          </div>
+          <div class="table-scroll">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th>Included Feature</th>
+                  <th>Essential</th>
+                  <th>Performance</th>
+                  <th>Elite Coaching</th>
+                  <th>Annual All-Access</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Strength &amp; Cardio Floor (5 AM – 11 PM)</td>
+                  <td class="check-yes">&#10003;</td>
+                  <td class="check-yes">&#10003;</td>
+                  <td class="check-yes">&#10003;</td>
+                  <td class="check-yes">&#10003;</td>
+                </tr>
+                <tr>
+                  <td>Group Functional &amp; HIIT Classes</td>
+                  <td>2 / week</td>
+                  <td>Unlimited</td>
+                  <td>Unlimited</td>
+                  <td>Unlimited + Priority</td>
+                </tr>
+                <tr>
+                  <td>1-on-1 Personal Training Sessions</td>
+                  <td class="check-no">&mdash;</td>
+                  <td>2 / month</td>
+                  <td>8 / month</td>
+                  <td>12 / month</td>
+                </tr>
+                <tr>
+                  <td>Recovery Suite (Sauna &amp; Cold Plunge)</td>
+                  <td class="check-no">&mdash;</td>
+                  <td>4 visits / mo</td>
+                  <td>Unlimited</td>
+                  <td>Unlimited + Guest</td>
+                </tr>
+                <tr>
+                  <td>Nutrition &amp; Macro Check-Ins</td>
+                  <td class="check-no">&mdash;</td>
+                  <td>Monthly</td>
+                  <td>Bi-weekly</td>
+                  <td>Weekly 1-on-1</td>
+                </tr>
+                <tr>
+                  <td>Body Composition &amp; DEXA Scans</td>
+                  <td>1 / year</td>
+                  <td>Quarterly</td>
+                  <td>Monthly</td>
+                  <td>Unlimited</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <span class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L9.5 6L13 13L16 8L20 17H4Z" stroke="url(#logoGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>VERDANT ATHLETIC</span>
+          </a>
+          <p>Obsidian-grade strength, conditioning, and contrast recovery built for relentless personal performance.</p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Services Catalogue</a></li>
+            <li><a href="#trainers">Featured Coaches</a></li>
+            <li><a href="#reviews">Member Reviews</a></li>
+            <li><a href="#pricing">Membership Plans</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Club Info</h4>
+          <ul class="footer-links">
+            <li>Open Daily: 5:00 AM – 11:00 PM</li>
+            <li>104 Obsidian Plaza, SG Highway</li>
+            <li>concierge@verdantathletic.com</li>
+            <li class="tabular-nums">+91 98250 44120</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <div class="socials">
+            <a href="#top" class="social-btn" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a href="#top" class="social-btn" aria-label="YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#top" class="social-btn" aria-label="X / Twitter">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 VERDANT ATHLETIC. All rights reserved.</span>
+        <a href="#top" class="back-top">Back to top &#8593;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       QUICK TRIAL / MEMBERSHIP INQUIRY MODAL
+       ======================================================================= -->
+  <div class="modal-overlay" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" type="button" id="modalCloseBtn" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="modalTitle">Book Your Trial Session</h3>
+      <p>Enter your details and our membership concierge will confirm your preferred slot within 15 minutes.</p>
+
+      <form id="inquiryForm" novalidate>
+        <div class="form-group">
+          <label for="selectedInterest">Selected Service / Plan</label>
+          <input type="text" id="selectedInterest" class="form-control" readonly />
+        </div>
+        <div class="form-group">
+          <label for="memberName">Full Name</label>
+          <input type="text" id="memberName" class="form-control" placeholder="e.g., Rohan Mehta" required />
+          <div class="form-error" id="nameError">Please enter your full name.</div>
+        </div>
+        <div class="form-group">
+          <label for="memberContact">Phone or Email</label>
+          <input type="text" id="memberContact" class="form-control" placeholder="+91 98XXX XXXXX or you@email.com" required />
+          <div class="form-error" id="contactError">Please enter a valid phone number or email.</div>
+        </div>
+        <div class="form-group">
+          <label for="preferredTime">Preferred Time</label>
+          <select id="preferredTime" class="form-control">
+            <option value="Morning (5 AM – 10 AM)">Morning (5 AM – 10 AM)</option>
+            <option value="Midday (10 AM – 4 PM)">Midday (10 AM – 4 PM)</option>
+            <option value="Evening (4 PM – 11 PM)">Evening (4 PM – 11 PM)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Confirm Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="toast-icon">&#10003;</div>
+    <div>
+      <strong style="display: block; font-size: 0.9rem;">Request Confirmed</strong>
+      <span id="toastMsg" style="font-size: 0.8rem; color: var(--text-muted);">Our team will reach out shortly.</span>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODULAR VANILLA ES6+ JAVASCRIPT ENGINE
+       ======================================================================= -->
+  <script>
+    /* -----------------------------------------------------------------------
+       1. DESIGN SYSTEM: THEME_TOKENS & applyTheme()
+       ----------------------------------------------------------------------- */
+    const THEME_TOKENS = {
+      obsidianEmerald: {
+        label: 'Emerald',
+        '--bg': '#050706',
+        '--surface': '#0B100D',
+        '--surface-alt': '#121A15',
+        '--border': '#1E2B23',
+        '--border-strong': '#2E4738',
+        '--text': '#F4F7F5',
+        '--text-muted': '#97A89E',
+        '--text-subtle': '#5E7065',
+        '--primary': '#10B981',
+        '--primary-hover': '#34D399',
+        '--accent': '#84CC16',
+        '--gradient-primary': 'linear-gradient(135deg, #10B981 0%, #84CC16 100%)',
+        '--gradient-glow': 'radial-gradient(circle at top right, rgba(16, 185, 129, 0.22), rgba(5, 7, 6, 0) 60%)',
+        '--header-bg': 'rgba(5, 7, 6, 0.88)',
+        '--primary-soft': 'rgba(16, 185, 129, 0.12)',
+        '--primary-ring': 'rgba(16, 185, 129, 0.35)'
+      },
+      deepForestVolt: {
+        label: 'Volt Teal',
+        '--bg': '#040806',
+        '--surface': '#0A120E',
+        '--surface-alt': '#101C17',
+        '--border': '#1A2D26',
+        '--border-strong': '#26493E',
+        '--text': '#F4F7F5',
+        '--text-muted': '#93AAA1',
+        '--text-subtle': '#5A736A',
+        '--primary': '#22C55E',
+        '--primary-hover': '#4ADE80',
+        '--accent': '#06B6D4',
+        '--gradient-primary': 'linear-gradient(135deg, #22C55E 0%, #06B6D4 100%)',
+        '--gradient-glow': 'radial-gradient(circle at top right, rgba(6, 182, 212, 0.22), rgba(4, 8, 6, 0) 60%)',
+        '--header-bg': 'rgba(4, 8, 6, 0.88)',
+        '--primary-soft': 'rgba(34, 197, 94, 0.12)',
+        '--primary-ring': 'rgba(6, 182, 212, 0.35)'
+      }
+    };
+
+    let currentThemeKey = localStorage.getItem('verdant_theme') || 'obsidianEmerald';
+
+    function applyTheme(themeKey) {
+      const tokens = THEME_TOKENS[themeKey] || THEME_TOKENS.obsidianEmerald;
+      const root = document.documentElement;
+      Object.entries(tokens).forEach(([prop, value]) => {
+        if (prop.startsWith('--')) root.style.setProperty(prop, value);
+      });
+      const labelEl = document.getElementById('themeLabel');
+      if (labelEl) labelEl.textContent = tokens.label;
+      currentThemeKey = themeKey;
+      localStorage.setItem('verdant_theme', themeKey);
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = currentThemeKey === 'obsidianEmerald' ? 'deepForestVolt' : 'obsidianEmerald';
+      applyTheme(next);
+    });
+
+    /* -----------------------------------------------------------------------
+       2. SERVICES DATA & renderServices()
+       ----------------------------------------------------------------------- */
+    const SERVICES_DATA = [
+      {
+        title: 'Hypertrophy & Strength Floor',
+        category: 'Strength',
+        tag: 'Open Floor',
+        duration: 'Unlimited Access',
+        desc: 'Calibrated power racks, competition plates, specialty bars, and biomechanically tuned resistance machines.',
+        features: ['Eleiko & Rogue calibrated steel', 'Dedicated deadlift platforms', 'Private posing & form mirrors'],
+        image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: '1-on-1 Personal Training',
+        category: 'Personal Coaching',
+        tag: '60 Min Session',
+        duration: 'Custom Periodization',
+        desc: 'Dedicated coach-led training built around your joint mechanics, strength benchmarks, and lifestyle schedule.',
+        features: ['Weekly load progression tracking', 'Video form breakdown', 'Direct coach messaging'],
+        image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'HIIT & Metabolic Conditioning',
+        category: 'Cardio & HIIT',
+        tag: '45 Min Session',
+        duration: 'Turf & Assault Zone',
+        desc: 'High-output interval blocks using sled pushes, SkiErg, Echo bikes, and heart-rate zone pacing.',
+        features: ['Live heart-rate zone boards', 'Sled & battle-rope sprint turf', 'EPOC fat-burn architecture'],
+        image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Athletic Mobility & Rehab',
+        category: 'Recovery',
+        tag: '50 Min Session',
+        duration: 'Assisted Mobility',
+        desc: 'Targeted joint decompression, end-range strength, and soft-tissue work to keep you lifting pain-free.',
+        features: ['Hip & thoracic unlock protocols', 'Tendon resilience loading', 'Post-injury return-to-lift'],
+        image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Recovery Suite',
+        category: 'Recovery',
+        tag: 'Contrast Therapy',
+        duration: 'Sauna & Cold Plunge',
+        desc: 'Thermal contrast lounge engineered to cut soreness, lower cortisol, and accelerate nervous system recovery.',
+        features: ['90°C cedar dry sauna', '6°C dual cold plunge tubs', 'Eucalyptus steam sanctuary'],
+        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Custom Nutrition & Macro Plans',
+        category: 'Nutrition',
+        tag: 'Bi-Weekly Check-In',
+        duration: 'Precision Fueling',
+        desc: 'Sustainable meal frameworks tailored to Indian & global kitchens without crash dieting or guesswork.',
+        features: ['Dynamic calorie & protein targets', 'Restaurant & travel swaps', 'Supplement timing protocol'],
+        image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Group Functional Classes',
+        category: 'Cardio & HIIT',
+        tag: '45 Min Class',
+        duration: 'Small Group (Max 12)',
+        desc: 'Electric coach-led classes spanning kettlebell flows, boxing conditioning, and athletic core endurance.',
+        features: ['Kettlebell & barbell complexes', 'Boxing conditioning rounds', 'High-energy curated lighting'],
+        image: 'https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'Body Composition & Scans',
+        category: 'Nutrition',
+        tag: '20 Min Diagnostic',
+        duration: 'InBody / DEXA-Style',
+        desc: 'Clinical-grade segmental muscle, visceral fat, and metabolic rate mapping to verify every training block.',
+        features: ['Segmental lean-mass balance', 'Visceral fat & hydration score', 'Quarterly trend reports'],
+        image: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    const CHECK_ICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    function renderServices(category = 'All') {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = category === 'All'
+        ? SERVICES_DATA
+        : SERVICES_DATA.filter((item) => item.category === category);
+
+      grid.classList.add('fading');
+      setTimeout(() => {
+        grid.innerHTML = filtered.map((s) => `
+          <article class="service-card">
+            <div class="service-media img-frame">
+              <img src="${s.image}" alt="${s.title}" loading="lazy" />
+              <span class="service-tag">${s.tag}</span>
+            </div>
+            <div class="service-body">
+              <span class="service-meta">${s.category} &bull; ${s.duration}</span>
+              <h3>${s.title}</h3>
+              <p>${s.desc}</p>
+              <ul class="service-features">
+                ${s.features.map((f) => `<li>${CHECK_ICON}<span>${f}</span></li>`).join('')}
+              </ul>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="openInquiryModal('${s.title.replace(/'/g, "\\'")}')">
+                Book Trial
+              </button>
+            </div>
+          </article>
+        `).join('');
+        grid.classList.remove('fading');
+      }, 150);
+    }
+
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      document.querySelectorAll('.filter-pill').forEach((p) => {
+        p.classList.remove('active');
+        p.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      renderServices(btn.dataset.category);
+    });
+
+    /* -----------------------------------------------------------------------
+       3. TRAINERS & REVIEWS DATA
+       ----------------------------------------------------------------------- */
+    const TRAINERS_DATA = [
+      {
+        name: 'Aarav Deshmukh',
+        role: 'Head Strength Coach',
+        exp: '11 Yrs Exp',
+        cert: 'CSCS &bull; IPF Powerlifting Coach',
+        quote: 'Heavy weight builds the body; disciplined tempo builds the athlete.',
+        image: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Maya Kapoor',
+        role: 'HIIT Specialist',
+        exp: '8 Yrs Exp',
+        cert: 'NASM-PES &bull; Hybrid Conditioning',
+        quote: 'We train your lungs and mindset to stay calm when intensity peaks.',
+        image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Vikram Nair',
+        role: 'Mobility & Rehab Lead',
+        exp: '10 Yrs Exp',
+        cert: 'FRCms &bull; Sports Physio',
+        quote: 'Pain-free range of motion is the multiplier behind every new PR.',
+        image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        name: 'Elena Fernandez',
+        role: 'Nutrition Lead',
+        exp: '9 Yrs Exp',
+        cert: 'Precision Nutrition L2 &bull; Sports RD',
+        quote: 'Eat to fuel output and recovery—never to punish yesterday’s meal.',
+        image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    const REVIEWS_DATA = [
+      {
+        author: 'Rohan Mehta',
+        trainer: 'Coached by Aarav Deshmukh',
+        metric: '+22 kg Deadlift',
+        text: 'The calibrated racks and Aarav’s weekly RPE progression completely transformed my posture and pulled me past a two-year plateau in 14 weeks.'
+      },
+      {
+        author: 'Nisha Patel',
+        trainer: 'Coached by Elena & Maya',
+        metric: '-8 kg in 12 wks',
+        text: 'Zero starvation diets. Elena mapped realistic high-protein meals around my work travel, and Maya’s HIIT turf blocks made conditioning genuinely addictive.'
+      },
+      {
+        author: 'Siddharth Rao',
+        trainer: 'Coached by Vikram Nair',
+        metric: 'Zero Knee Pain',
+        text: 'After years of avoiding deep squats, six weeks in Vikram’s mobility suite plus contrast sauna sessions brought me back to full depth and higher volume.'
+      }
+    ];
+
+    function renderTrainers() {
+      document.getElementById('trainersGrid').innerHTML = TRAINERS_DATA.map((t) => `
+        <article class="trainer-card">
+          <div class="trainer-photo img-frame">
+            <img src="${t.image}" alt="${t.name}, ${t.role}" loading="lazy" />
+            <span class="trainer-exp">${t.exp}</span>
+          </div>
+          <div class="trainer-info">
+            <span class="trainer-badge">${t.role}</span>
+            <h3>${t.name}</h3>
+            <div class="trainer-cert">${t.cert}</div>
+            <p class="trainer-quote">&ldquo;${t.quote}&rdquo;</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderReviews() {
+      const star = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      document.getElementById('reviewsGrid').innerHTML = REVIEWS_DATA.map((r) => `
+        <article class="review-card">
+          <div class="review-top">
+            <div class="stars" aria-label="5 out of 5 stars">${star.repeat(5)}</div>
+            <span class="metric-badge tabular-nums">${r.metric}</span>
+          </div>
+          <p class="review-text">&ldquo;${r.text}&rdquo;</p>
+          <div class="review-footer">
+            <div class="review-author">
+              <strong>${r.author}</strong>
+              <span>${r.trainer}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* -----------------------------------------------------------------------
+       4. PRICING PLANS: PLANS_DATA, toggleBillingCycle(), renderPlans()
+       ----------------------------------------------------------------------- */
+    const PLANS_DATA = [
+      {
+        id: 'essential',
+        name: 'Essential',
+        desc: 'Core floor access for independent lifters.',
+        monthlyPrice: 3999,
+        yearlyMonthlyPrice: 2999,
+        popular: false,
+        features: [
+          'Full strength & cardio floor (5 AM – 11 PM)',
+          '2 group functional classes / week',
+          '1 annual body composition scan',
+          'Locker & rain shower amenities'
+        ]
+      },
+      {
+        id: 'performance',
+        name: 'Performance',
+        desc: 'Our signature blend of training & recovery.',
+        monthlyPrice: 6499,
+        yearlyMonthlyPrice: 4899,
+        popular: true,
+        features: [
+          'Unlimited HIIT & functional classes',
+          '2 1-on-1 personal training sessions / mo',
+          '4 Recovery Suite visits / mo',
+          'Quarterly InBody scan & macro check-in'
+        ]
+      },
+      {
+        id: 'elite',
+        name: 'Elite Coaching',
+        desc: 'Dedicated periodization & unlimited thermal recovery.',
+        monthlyPrice: 12999,
+        yearlyMonthlyPrice: 9999,
+        popular: false,
+        features: [
+          '8 1-on-1 personal training sessions / mo',
+          'Unlimited sauna, steam & cold plunge',
+          'Bi-weekly nutritionist check-ins',
+          'Monthly body composition diagnostics'
+        ]
+      },
+      {
+        id: 'all-access',
+        name: 'All-Access Pass',
+        desc: 'White-glove concierge fitness with guest privileges.',
+        monthlyPrice: 18499,
+        yearlyMonthlyPrice: 13999,
+        popular: false,
+        features: [
+          '12 1-on-1 personal training sessions / mo',
+          'Unlimited Recovery Suite + 2 guest passes/mo',
+          'Weekly 1-on-1 nutrition & sleep coaching',
+          'Complimentary laundry & reserved locker'
+        ]
+      }
+    ];
+
+    let billingCycle = 'monthly';
+
+    function formatINR(num) {
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    function toggleBillingCycle(cycle) {
+      billingCycle = cycle;
+      const sw = document.getElementById('billingSwitch');
+      const btnM = document.getElementById('btnMonthly');
+      const btnY = document.getElementById('btnYearly');
+
+      sw.classList.toggle('yearly', cycle === 'yearly');
+      btnM.classList.toggle('active', cycle === 'monthly');
+      btnY.classList.toggle('active', cycle === 'yearly');
+      renderPlans();
+    }
+
+    function renderPlans() {
+      const isYearly = billingCycle === 'yearly';
+      document.getElementById('plansGrid').innerHTML = PLANS_DATA.map((p) => {
+        const displayMonthly = isYearly ? p.yearlyMonthlyPrice : p.monthlyPrice;
+        const yearlyTotal = p.yearlyMonthlyPrice * 12;
+        const annualSavings = (p.monthlyPrice - p.yearlyMonthlyPrice) * 12;
+        const planLabel = `${p.name} (${isYearly ? 'Yearly Package' : 'Monthly Plan'})`;
+
+        return `
+          <article class="plan-card ${p.popular ? 'popular' : ''}">
+            ${p.popular ? '<span class="popular-badge">Most Popular</span>' : ''}
+            <h3 class="plan-name">${p.name}</h3>
+            <p class="plan-desc">${p.desc}</p>
+            <div class="plan-price-block">
+              <div class="plan-price tabular-nums">${formatINR(displayMonthly)}<span>/mo</span></div>
+              <div class="plan-billing-meta tabular-nums">
+                ${isYearly
+                  ? `Billed annually at ${formatINR(yearlyTotal)}/yr`
+                  : 'Flexible monthly billing &bull; Cancel anytime'}
+              </div>
+              ${isYearly ? `<span class="savings-badge tabular-nums">Save ${formatINR(annualSavings)}/yr</span>` : ''}
+            </div>
+            <ul class="plan-features">
+              ${p.features.map((f) => `<li>${CHECK_ICON}<span>${f}</span></li>`).join('')}
+            </ul>
+            <button
+              class="btn ${p.popular ? 'btn-primary' : 'btn-ghost'}"
+              type="button"
+              style="width: 100%;"
+              onclick="openInquiryModal('${planLabel.replace(/'/g, "\\'")}')"
+            >
+              Choose Plan
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* -----------------------------------------------------------------------
+       5. LIVE COUNTDOWN ENGINE: initOfferCountdown()
+       ----------------------------------------------------------------------- */
+    function initOfferCountdown() {
+      // Dynamically set offer target 5 days, 14 hours from current visit
+      const targetTime = Date.now() + (5 * 86400000) + (14 * 3600000) + (28 * 60000);
+      const dEl = document.getElementById('cdDays');
+      const hEl = document.getElementById('cdHours');
+      const mEl = document.getElementById('cdMins');
+      const sEl = document.getElementById('cdSecs');
+      const subEl = document.getElementById('countdownSubtitle');
+
+      function tick() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          clearInterval(timer);
+          dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = '00';
+          subEl.textContent = 'This Founder’s allocation window has closed. Inquire below for the next cohort.';
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+
+        dEl.textContent = String(days).padStart(2, '0');
+        hEl.textContent = String(hours).padStart(2, '0');
+        mEl.textContent = String(mins).padStart(2, '0');
+        sEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      tick();
+      const timer = setInterval(tick, 1000);
+    }
+
+    /* -----------------------------------------------------------------------
+       6. MODAL & TOAST: openInquiryModal(), showToast()
+       ----------------------------------------------------------------------- */
+    const modal = document.getElementById('inquiryModal');
+    const selectedInterestInput = document.getElementById('selectedInterest');
+    const inquiryForm = document.getElementById('inquiryForm');
+
+    function openInquiryModal(interest = 'Membership Inquiry') {
+      selectedInterestInput.value = interest;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('memberName').focus(), 120);
+    }
+
+    function closeInquiryModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeInquiryModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeInquiryModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeInquiryModal();
+    });
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+    }
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('memberName').value.trim();
+      const contact = document.getElementById('memberContact').value.trim();
+      const nameErr = document.getElementById('nameError');
+      const contactErr = document.getElementById('contactError');
+
+      let valid = true;
+      if (name.length < 2) {
+        nameErr.style.display = 'block';
+        valid = false;
+      } else {
+        nameErr.style.display = 'none';
+      }
+
+      if (contact.length < 5) {
+        contactErr.style.display = 'block';
+        valid = false;
+      } else {
+        contactErr.style.display = 'none';
+      }
+
+      if (!valid) return;
+
+      closeInquiryModal();
+      showToast(`Thanks ${name}! Your ${selectedInterestInput.value} slot is reserved.`);
+      inquiryForm.reset();
+    });
+
+    /* -----------------------------------------------------------------------
+       7. NAVBAR SCROLL, MOBILE DRAWER & INTERSECTION OBSERVER
+       ----------------------------------------------------------------------- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 36);
+    }, { passive: true });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove('open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      els.forEach((el) => observer.observe(el));
+    }
+
+    /* -----------------------------------------------------------------------
+       8. INITIALIZE APPLICATION
+       ----------------------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(currentThemeKey);
+      renderServices('All');
+      renderTrainers();
+      renderReviews();
+      renderPlans();
+      initOfferCountdown();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
